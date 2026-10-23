@@ -368,4 +368,13 @@
          black in software (to avoid aliasing or emulate a cutout that is not physically existent).
          -->
     <bool name="config_fillMainBuiltInDisplayCutout">true</bool>
+
+    <!-- Do not let a successful face authentication dismiss the keyguard on its own;
+         the user has to swipe after it (same as Pixel).
+         While this is true, KeyguardBypassController.bypassEnabled becomes true as soon
+         as face is enrolled (KeyguardBypassController.kt:105-116, 150-161), and
+         KeyguardMediaController.refreshMediaPosition() then keeps the lock screen media
+         player hidden forever (KeyguardMediaController.kt:338-342), while the media
+         control in the QS shade is unaffected. -->
+    <bool name="config_faceAuthDismissesKeyguard">false</bool>
 </resources>
