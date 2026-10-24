@@ -8,4 +8,9 @@
     <!-- Color of the UDFPS Pressed view -->
     <color name="config_udfpsColor">#ffffe6</color>
 
+    <!-- AbyssOS: render WiFi + SIM levels as one merged status bar icon
+         (implemented in SystemUI behind this switch; set to false to fall back to the
+         stock separate WiFi and mobile icons). -->
+    <bool name="config_showMergedSignalIcon">true</bool>
+
 </resources>
