@@ -4,7 +4,9 @@
 #
 
 # Partitions
-BOARD_SUPER_PARTITION_SIZE := 13329498112
+# 13329498112 came from dodge (9f3314f "dodge: Set super partition block size")
+# and was never updated for 13T; LineageOS paganic uses the value below.
+BOARD_SUPER_PARTITION_SIZE := 14956888064
 
 # Include the common OEM chipset BoardConfig.
 include device/oneplus/sm8750-common/BoardConfigCommon.mk
@@ -15,7 +17,9 @@ DEVICE_PATH := device/oneplus/pagani
 TARGET_OTA_ASSERT_DEVICE := OP60F5L1
 
 # Display
-TARGET_SCREEN_DENSITY := 560
+# Stock / LineageOS paganic density (the fork previously carried 560 from
+# a4f6e24 "reflect to pagani(13T)").
+TARGET_SCREEN_DENSITY := 480
 
 # Kernel
 TARGET_KERNEL_ADDITIONAL_FLAGS += CONFIG_PAGANI_DTB=y
