@@ -1,1 +1,11 @@
 allow platform_app sysfs_notify_fppress:file { open getattr write };
+allow platform_app sysfs_oplus_display_hbm:file { open getattr write };
+# The generic oplus_display label covers the hbm node used by UdfpsController
+# to raise the local HBM highlight. The copy of this rule under sepolicy/private
+# gets versioned into platform_app_<sdk>, which never matches at runtime, so it
+# has to live in the vendor policy directory.
+allow platform_app vendor_sysfs_graphics:file { open getattr write };
+allow platform_app vendor_sysfs_graphics:dir search;
+
+# system_server drives both Oplus panel nodes for the under-display fingerprint sensor.
+allow system_server { sysfs_oplus_display_hbm sysfs_notify_fppress }:file rw_file_perms;

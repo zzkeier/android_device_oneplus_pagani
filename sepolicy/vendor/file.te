@@ -1,1 +1,6 @@
 type sysfs_notify_fppress, fs_type, sysfs_type, mlstrustedobject;
+type sysfs_oplus_display_hbm, fs_type, sysfs_type, mlstrustedobject;
+# UdfpsController (platform_app with mls categories) has to write the hbm node,
+# which still resolves to the generic oplus_display label. Without MLS trust the
+# write is rejected by the mlsconstrain rules even though the type allow exists.
+typeattribute vendor_sysfs_graphics mlstrustedobject;

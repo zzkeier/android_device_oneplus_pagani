@@ -1,0 +1,30 @@
+#
+# SPDX-FileCopyrightText: The AbyssOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+# power-libperfmgr drives the platform through powerhint.json:
+#   - cpufreq ladders under /sys/devices/system/cpu/cpufreq/policy*
+#   - GPU pwrlevels under /sys/class/kgsl/kgsl-3d0
+#   - uclamp knobs under /dev/cpuctl/<group>/
+#
+allow hal_power_default sysfs_devices_system_cpu:dir r_dir_perms;
+allow hal_power_default sysfs_devices_system_cpu:file rw_file_perms;
+
+allow hal_power_default vendor_sysfs_kgsl:dir r_dir_perms;
+allow hal_power_default vendor_sysfs_kgsl:file rw_file_perms;
+
+allow hal_power_default cgroup:dir r_dir_perms;
+allow hal_power_default cgroup:file rw_file_perms;
+
+# The HAL loads /vendor/etc/powerhint.json (vendor_configs_file) and its own
+# shared libraries from /vendor/lib64 (vendor_file).
+allow hal_power_default vendor_configs_file:file r_file_perms;
+allow hal_power_default vendor_file:file r_file_perms;
+
+# power-libperfmgr blocks on vendor.powerhal.init=1 before starting its
+# NodeLooperThread (that property falls back to vendor_default_prop).
+get_prop(hal_power_default, vendor_default_prop)
+
+# Power HAL drives the fingerprint press nodes on behalf of the framework.
+
+# The power HAL drives the fingerprint press nodes itself (see service.cpp).

@@ -1,0 +1,10 @@
+#
+# SPDX-FileCopyrightText: The AbyssOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+# The stock policies only label android.hardware.power-service and
+# android.hardware.power-service-qti as hal_power_default_exec. The
+# libperfmgr based HAL has a different file name, so without this entry init
+# cannot transition it into hal_power_default and the service never starts
+# (framework then blocks waiting for IPower/default).
+/(vendor|system/vendor)/bin/hw/android\.hardware\.power-service\.lineage-libperfmgr u:object_r:hal_power_default_exec:s0
